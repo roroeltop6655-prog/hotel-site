@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فندق النيل - نظام الفواتير</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- =============== الفاتورة الحالية =============== -->
+        <div class="invoice">
+            <!-- رأس الفاتورة -->
+            <div class="header">
+                <div class="hotel-name">🏨 فندق النيل</div>
+                <div class="contact">
+                    15 شارع كولونيس انيلي<br>
+                    ت: 9724602222<br>
+                    00246
+                </div>
+            </div>
+
+            <!-- رقم الفاتورة والكود -->
+            <div class="invoice-header">
+                <div class="code">00246</div>
+                <div class="invoice-number">
+                    <span>📄 فاتورة رقم:</span>
+                    <span id="invoiceNumberDisplay" class="invoice-number-value">1</span>
+                </div>
+            </div>
+
+            <!-- الحقول الأساسية -->
+            <div class="details-grid">
+                <div class="details-item">
+                    <span>الطابق رقم:</span>
+                    <input type="text" id="floor" placeholder="......" autocomplete="off">
+                </div>
+                <div class="details-item">
+                    <span>المنطقة:</span>
+                    <input type="text" id="area" placeholder="......" autocomplete="off">
+                </div>
+                <div class="details-item">
+                    <span>👨‍⚕️ اسم الطبيب:</span>
+                    <input type="text" id="doctor" placeholder="......" autocomplete="off">
+                </div>
+                <div class="details-item">
+                    <span>🚪 Room No.:</span>
+                    <input type="text" id="room" placeholder="......" autocomplete="off">
+                </div>
+                <div class="details-item">
+                    <span>M:</span>
+                    <input type="text" id="m" placeholder="......" autocomplete="off">
+                </div>
+                <div class="details-item">
+                    <span>Apt:</span>
+                    <input type="text" id="apt" placeholder="......" autocomplete="off">
+                </div>
+                <div class="details-item">
+                    <span>⚡ اختيار:</span>
+                    <input type="text" id="choice" placeholder="......" autocomplete="off">
+                </div>
+            </div>
+
+            <!-- قسم الشهر والأسبوع -->
+            <div class="month-section">
+                <span class="month-label">📅 Month</span>
+                <input type="text" id="month" placeholder="AAPT" style="width: 120px;" autocomplete="off">
+                <span class="month-label" style="margin-right: 25px;">📆 الأسبوع</span>
+                <input type="text" id="week" placeholder="......" style="width: 100px;" autocomplete="off">
+            </div>
+
+            <!-- جدول أيام الأسبوع -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>يوم</th>
+                        <th>يوم</th>
+                        <th>يوم</th>
+                        <th>يوم</th>
+                        <th>يوم</th>
+                        <th>يوم</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" id="day1" placeholder="......" autocomplete="off"></td>
+                        <td><input type="text" id="day2" placeholder="......" autocomplete="off"></td>
+                        <td><input type="text" id="day3" placeholder="......" autocomplete="off"></td>
+                        <td><input type="text" id="day4" placeholder="......" autocomplete="off"></td>
+                        <td><input type="text" id="day5" placeholder="......" autocomplete="off"></td>
+                        <td><input type="text" id="day6" placeholder="......" autocomplete="off"></td>
+                        <td><input type="text" id="day7" placeholder="......" autocomplete="off"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Extra -->
+            <div class="extra-row">
+                <span style="font-weight: 900; font-size: 22px;">➕ Extra</span>
+                <input type="text" id="extra" placeholder="......" style="width: 300px;" autocomplete="off">
+            </div>
+
+            <!-- قسم الإجمالي والضرائب -->
+            <div class="totals">
+                <div class="total-line">
+                    <span>💰 اجمع اليومي</span>
+                    <input type="number" id="daily_total" value="0" step="0.01" style="width: 120px; text-align: left;" dir="ltr">
+                </div>
+                <div class="total-line">
+                    <span>📦 ما قبله / Brought Forward</span>
+                    <input type="number" id="brought_forward" value="0" step="0.01" style="width: 120px; text-align: left;" dir="ltr">
+                </div>
+                <div class="total-line">
+                    <span>⚙️ خدمة 12% / Service 12%</span>
+                    <input type="number" id="service" value="0" step="0.01" style="width: 120px; text-align: left;" dir="ltr">
+                </div>
+                <div class="total-line">
+                    <span>🏛️ مضريبة بلدية 2%</span>
+                    <input type="number" id="municipal_tax" value="0" step="0.01" style="width: 120px; text-align: left;" dir="ltr">
+                </div>
+                <div class="total-line">
+                    <span>💵 مضريبة القيمة الضائقة 13%</span>
+                    <input type="number" id="value_added_tax" value="0" step="0.01" style="width: 120px; text-align: left;" dir="ltr">
+                </div>
+                <div class="total-line grand-total">
+                    <span>🏆 TOTAL / اجملة</span>
+                    <span id="total_amount">0.00</span>
+                </div>
+            </div>
+
+            <!-- E. & O. E. -->
+            <div class="footer">
+                E. & O. E. / ما عدا السهو والخطأ
+            </div>
+
+            <!-- أزرار التحكم -->
+            <div class="action-buttons">
+                <button id="saveBtn" class="btn-save">💾 حفظ الفاتورة</button>
+                <button id="newInvoiceBtn" class="btn-new">🆕 فاتورة جديدة</button>
+            </div>
+        </div>
+
+        <!-- =============== قسم الفواتير المحفوظة =============== -->
+        <div class="saved-invoices-section">
+            <div class="saved-header">
+                <h3>📋 الفواتير المحفوظة</h3>
+                <span id="invoicesCount" class="invoices-count">0</span>
+            </div>
+            <div id="savedInvoicesList" class="invoices-list">
+                <!-- هنا هتظهر الفواتير المحفوظة -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
